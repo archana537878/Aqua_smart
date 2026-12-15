@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AquaSmart rooftop rainwater harvesting calculator and storage simulator.">
+  <title>AquaSmart | Rainwater Harvesting Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AquaSmart home">
+      <span class="brand-icon">💧</span>
+      <span>Aqua<span class="brand-accent">Smart</span><small>ROOFTOP WATER PLANNER</small></span>
+    </a>
+    <nav>
+      <a href="#calculator">Calculator</a>
+      <a href="#simulation">Simulation</a>
+      <a href="#about">How it works</a>
+    </nav>
+    <button class="btn btn-outline" id="resetBtn" type="button">Reset inputs</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> SMART WATER CONSERVATION</div>
+        <h1>Make every drop<br><span>count.</span></h1>
+        <p>Discover how much rain your rooftop can collect, understand your household's water needs, and find a tank size that makes sense.</p>
+        <a class="btn btn-primary" href="#calculator">Calculate my rainwater <span>→</span></a>
+        <div class="hero-note">A planning estimate based on your inputs and monthly rainfall.</div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a house collecting rainwater">
+        <div class="sun"></div>
+        <div class="cloud cloud-one">☁</div><div class="cloud cloud-two">☁</div>
+        <div class="rain rain-one"></div><div class="rain rain-two"></div><div class="rain rain-three"></div>
+        <div class="house">
+          <div class="roof"></div><div class="home-body">
+            <div class="window"></div><div class="door"></div>
+          </div>
+          <div class="gutter"></div><div class="pipe"></div>
+        </div>
+        <div class="tank-illustration"><div class="tank-top"></div><div class="tank-water"></div><span>RAIN<br>WATER</span></div>
+        <div class="art-caption">COLLECT • STORE • CONSERVE</div>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Your calculated results">
+      <article class="stat-card">
+        <div class="stat-icon blue">☔</div><div><p>Potential annual collection</p><strong id="statCollection">—</strong><small>Litres per year</small></div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon green">⌂</div><div><p>Monthly household demand</p><strong id="statDemand">—</strong><small>Litres per month</small></div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon purple">▤</div><div><p>Suggested tank capacity</p><strong id="statTank">—</strong><small>Based on this simulation</small></div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon orange">↗</div><div><p>Annual overflow</p><strong id="statOverflow">—</strong><small>Litres beyond tank capacity</small></div>
+      </article>
+    </section>
+
+    <section class="section" id="calculator">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / YOUR HOUSEHOLD</div><h2>Set up your rainwater plan</h2><p>Enter a few details to estimate your rooftop's rainwater potential.</p></div>
+        <span class="step-tag">INPUTS</span>
+      </div>
+      <div class="planner-grid">
+        <div class="panel input-panel">
+          <h3><span class="heading-icon">⌂</span> Roof & household details</h3>
+          <div class="field-grid">
+            <label>Rooftop area <span class="unit">m²</span><input id="roofArea" type="number" min="1" max="100000" value="100"></label>
+            <label>Runoff coefficient <span class="unit">0–1</span><input id="runoff" type="number" min="0.1" max="1" step="0.05" value="0.8"></label>
+            <label>People in household <span class="unit">persons</span><input id="people" type="number" min="1" max="30" value="4"></label>
+            <label>Water use per person <span class="unit">L/day</span><input id="perPerson" type="number" min="1" max="1000" value="100"></label>
+          </div>
+          <div class="field-note">Typical runoff coefficients vary by roof material and condition. Use 0.8 as a starting estimate for a reasonably smooth roof.</div>
+          <div class="divider"></div>
+          <div class="rain-heading"><div><h3>Monthly rainfall</h3><p>Enter rainfall for your area in millimetres (mm).</p></div><span class="rain-total" id="annualRain">850 mm/year</span></div>
+          <div class="month-grid" id="monthInputs"></div>
+          <div class="sample-row"><span>Using editable sample rainfall data</span><button class="text-button" id="sampleBtn" type="button">Restore sample data</button></div>
+          <button class="btn btn-primary calculate-btn" id="calculateBtn" type="button">Calculate my results <span>→</span></button>
+          <p class="validation" id="validation" role="alert"></p>
+        </div>
+        <aside class="panel formula-panel">
+          <div class="formula-top"><span class="formula-symbol">ƒx</span><span class="step-tag">THE MATH</span></div>
+          <h3>How rainwater is estimated</h3>
+          <div class="formula">Collected water =<br><b>Rainfall × Roof area × Runoff coefficient</b></div>
+          <p>Because 1 mm of rain falling on 1 m² produces 1 litre of water, the result is in litres.</p>
+          <div class="mini-example"><strong>Example</strong><div>100 mm × 100 m² × 0.8</div><b> = 8,000 litres</b></div>
+          <div class="tip"><span>💡</span><p><b>Remember</b><br>This is the estimated water reaching the collection system before tank overflow and household use are considered.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="simulation">
+      <div class="section-heading">
+        <div><div class="eyebrow">02 / RESULTS & SIMULATION</div><h2>See how your water behaves</h2><p>Compare tank sizes using a month-by-month storage simulation.</p></div>
+        <span class="step-tag">LIVE RESULTS</span>
+      </div>
+      <div class="results-grid">
+        <article class="panel chart-panel">
+          <div class="panel-title"><div><h3>Rainfall & collection</h3><p>Monthly estimated collected water</p></div><span class="legend"><i></i> Collection (L)</span></div>
+          <canvas id="rainChart" height="250" aria-label="Monthly rainwater collection chart"></canvas>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-title"><div><h3>Household demand</h3><p>Estimated monthly water requirement</p></div><span class="legend legend-green"><i></i> Demand (L)</span></div>
+          <canvas id="demandChart" height="250" aria-label="Monthly household demand chart"></canvas>
+        </article>
+      </div>
+      <article class="panel simulation-panel">
+        <div class="panel-title"><div><h3>Tank capacity comparison</h3><p>How different tank sizes perform over the year</p></div><span class="step-tag">MONTHLY MODEL</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tank size</th><th>Water supplied</th><th>Overflow</th><th>Unmet demand</th><th>Performance</th></tr></thead>
+            <tbody id="tankTable"></tbody>
+          </table>
+        </div>
+        <div class="recommendation" id="recommendation">
+          <div class="recommend-icon">✦</div><div><b>Your tank recommendation will appear here.</b><p>Enter your household and rainfall details, then calculate your results.</p></div>
+        </div>
+      </article>
+      <article class="panel save-plan-panel">
+        <div>
+          <h3>Save and share this plan</h3>
+          <p>Save your current inputs to the database and create a link your friends can open.</p>
+        </div>
+        <div class="save-plan-controls">
+          <label for="planName">Plan name</label>
+          <input id="planName" type="text" maxlength="80" value="My rainwater plan">
+          <button class="btn btn-primary" id="savePlanBtn" type="button">Save plan</button>
+        </div>
+        <p class="save-status" id="saveStatus" role="status" aria-live="polite"></p>
+        <div class="share-result" id="shareResult" hidden>
+          <a id="shareLink" target="_blank" rel="noopener noreferrer"></a>
+          <button class="btn btn-outline" id="copyShareLinkBtn" type="button">Copy link</button>
+        </div>
+      </article>
+      <article class="panel storage-panel">
+        <div class="panel-title"><div><h3>Monthly storage level</h3><p>Illustrative storage for the recommended tank</p></div><span class="legend legend-purple"><i></i> Stored water (L)</span></div>
+        <canvas id="storageChart" height="250" aria-label="Monthly tank storage chart"></canvas>
+        <p class="chart-footnote">Model assumption: tank starts empty; monthly rainfall is collected before that month's household demand is supplied. The simulation assumes all household demand could be served by harvested water, up to the available stored volume.</p>
+      </article>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="section-heading"><div><div class="eyebrow">03 / PROJECT OVERVIEW</div><h2>From rainfall to a smarter decision</h2><p>AquaSmart turns simple household details into an understandable water plan.</p></div></div>
+      <div class="how-grid">
+        <div class="how-card"><span>01</span><h3>Measure</h3><p>Provide roof area, runoff coefficient, household size and monthly rainfall.</p></div>
+        <div class="how-card"><span>02</span><h3>Calculate</h3><p>Estimate collected rainwater and the household's monthly water requirement.</p></div>
+        <div class="how-card"><span>03</span><h3>Simulate</h3><p>Track tank storage, water supplied, overflow and unmet demand each month.</p></div>
+        <div class="how-card"><span>04</span><h3>Compare</h3><p>Review different tank sizes and choose a practical option for further planning.</p></div>
+      </div>
+      <div class="disclaimer"><b>Academic project note:</b> AquaSmart provides an educational planning estimate, not an engineering design or guarantee of water availability. Actual results depend on roof material, first-flush diversion, filtration losses, leaks, local rainfall, collection efficiency and real household usage. A detailed installation should be checked by a qualified professional.</div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-icon">💧</span><span>Aqua<span class="brand-accent">Smart</span></span></a><span>Smart rooftop rainwater harvesting planner</span><span>Built with HTML • CSS • JavaScript</span></footer>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
